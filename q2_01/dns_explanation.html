@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding DNS - Domain Name System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        h2 {
+            color: #764ba2;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+            color: #667eea;
+            margin-top: 20px;
+            font-size: 1.3em;
+        }
+        
+        p {
+            text-align: justify;
+            margin: 15px 0;
+            font-size: 1.05em;
+        }
+        
+        .highlight-box {
+            background-color: #f0f4ff;
+            border-left: 5px solid #667eea;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .highlight-box strong {
+            color: #764ba2;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 10px 0;
+            font-size: 1.05em;
+        }
+        
+        .dns-flow {
+            background-color: #fff3e0;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border: 2px solid #ff9800;
+        }
+        
+        .dns-flow ol {
+            margin: 10px 0;
+        }
+        
+        .dns-flow li {
+            margin: 8px 0;
+            color: #e65100;
+            font-weight: 500;
+        }
+        
+        .example {
+            background-color: #e8f5e9;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 5px solid #4caf50;
+        }
+        
+        .example code {
+            background-color: #c8e6c9;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #2e7d32;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #667eea;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>DNS</h1>
+        <p class="subtitle">Domain Name System - The Internet's Phone Book</p>
+        
+        <h2>Introduction</h2>
+        <p>
+            The Domain Name System (DNS) is a fundamental component of the Internet infrastructure that translates 
+            human-readable domain names (like www.google.com) into IP addresses (like 142.250.185.78) that computers 
+            use to communicate with each other. Without DNS, we would have to memorize long strings of numbers to 
+            access websites, which would make the Internet nearly impossible to use.
+        </p>
+        
+        <div class="highlight-box">
+            <strong>Key Concept:</strong> DNS acts as a distributed database system that maps domain names to IP addresses, 
+            enabling users to access websites using memorable names instead of numerical IP addresses.
+        </div>
+        
+        <h2>Why Do We Need DNS?</h2>
+        <p>
+            Computers and network devices communicate using IP addresses - unique numerical identifiers. However, 
+            humans find it much easier to remember names rather than numbers. DNS bridges this gap by providing a 
+            translation service. For example:
+        </p>
+        
+        <div class="example">
+            <p><strong>Without DNS:</strong> You would need to type <code>142.250.185.78</code> to visit Google</p>
+            <p><strong>With DNS:</strong> You simply type <code>www.google.com</code></p>
+        </div>
+        
+        <h2>How DNS Works - The Resolution Process</h2>
+        <p>
+            When you type a URL into your browser, a complex but fast process occurs behind the scenes. This process 
+            is called DNS resolution and typically involves several steps:
+        </p>
+        
+        <div class="dns-flow">
+            <h3>DNS Query Flow:</h3>
+            <ol>
+                <li><strong>User Request:</strong> You enter "www.example.com" in your browser</li>
+                <li><strong>Local Cache Check:</strong> Your computer checks if it already knows the IP address</li>
+                <li><strong>Recursive Resolver:</strong> If not cached, the query goes to your ISP's DNS resolver</li>
+                <li><strong>Root Server Query:</strong> The resolver contacts a root DNS server</li>
+                <li><strong>TLD Server Query:</strong> The root server directs to the .com TLD (Top-Level Domain) server</li>
+                <li><strong>Authoritative Server:</strong> The TLD server points to example.com's authoritative name server</li>
+                <li><strong>IP Address Return:</strong> The authoritative server returns the IP address</li>
+                <li><strong>Connection Established:</strong> Your browser connects to the web server at that IP address</li>
+            </ol>
+        </div>
+        
+        <p>
+            This entire process typically takes just milliseconds, thanks to caching at various levels and the 
+            distributed nature of DNS servers worldwide.
+        </p>
+        
+        <h2>DNS Hierarchy</h2>
+        <p>
+            DNS is organized in a hierarchical structure, similar to a tree. At the top are the root servers, 
+            followed by Top-Level Domain (TLD) servers, and then authoritative name servers.
+        </p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Level</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Root Level</strong></td>
+                    <td>The highest level in the DNS hierarchy, represented by a dot (.)</td>
+                    <td>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Top-Level Domain (TLD)</strong></td>
+                    <td>Generic or country-specific extensions</td>
+                    <td>.com, .org, .edu, .uk, .il</td>
+                </tr>
+                <tr>
+                    <td><strong>Second-Level Domain</strong></td>
+                    <td>The main domain name you register</td>
+                    <td>google, facebook, wikipedia</td>
+                </tr>
+                <tr>
+                    <td><strong>Subdomain</strong></td>
+                    <td>Additional levels under the main domain</td>
+                    <td>www, mail, blog</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h2>Types of DNS Records</h2>
+        <p>
+            DNS servers store various types of records, each serving a specific purpose:
+        </p>
+        
+        <ul>
+            <li><strong>A Record:</strong> Maps a domain name to an IPv4 address</li>
+            <li><strong>AAAA Record:</strong> Maps a domain name to an IPv6 address</li>
+            <li><strong>CNAME Record:</strong> Creates an alias from one domain name to another</li>
+            <li><strong>MX Record:</strong> Specifies mail servers for the domain</li>
+            <li><strong>TXT Record:</strong> Stores text information, often used for verification and security</li>
+            <li><strong>NS Record:</strong> Identifies the authoritative name servers for the domain</li>
+        </ul>
+        
+        <h2>DNS Caching</h2>
+        <p>
+            To improve performance and reduce network traffic, DNS responses are cached at multiple levels:
+        </p>
+        
+        <ul>
+            <li><strong>Browser Cache:</strong> Your web browser stores DNS results temporarily</li>
+            <li><strong>Operating System Cache:</strong> Your computer's OS maintains its own DNS cache</li>
+            <li><strong>Router Cache:</strong> Your home or office router may cache DNS queries</li>
+            <li><strong>ISP Cache:</strong> Your Internet Service Provider caches frequently accessed domains</li>
+        </ul>
+        
+        <div class="highlight-box">
+            <strong>TTL (Time To Live):</strong> Each DNS record has a TTL value that determines how long the record 
+            can be cached before it must be refreshed. This balances performance with the need for up-to-date information.
+        </div>
+        
+        <h2>Security Considerations</h2>
+        <p>
+            DNS was designed in an era when security was less of a concern. Modern extensions and protocols have 
+            been developed to address security issues:
+        </p>
+        
+        <ul>
+            <li><strong>DNSSEC:</strong> DNS Security Extensions add cryptographic signatures to prevent tampering</li>
+            <li><strong>DNS over HTTPS (DoH):</strong> Encrypts DNS queries to protect privacy</li>
+            <li><strong>DNS over TLS (DoT):</strong> Another encryption method for DNS traffic</li>
+        </ul>
+        
+        <h2>Conclusion</h2>
+        <p>
+            DNS is an essential but often invisible part of our daily Internet experience. It provides the crucial 
+            translation service that allows us to navigate the web using friendly domain names instead of remembering 
+            complex IP addresses. Understanding DNS helps us appreciate the sophisticated infrastructure that makes 
+            the Internet accessible and user-friendly.
+        </p>
+        
+        <div class="footer">
+            <p><strong>Information Systems Engineering</strong> | Tel Aviv University | Semester A, 2026</p>
+            <p>Topic: DNS - Domain Name System</p>
+        </div>
+    </div>
+</body>
+</html>

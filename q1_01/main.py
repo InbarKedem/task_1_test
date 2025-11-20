@@ -36,6 +36,10 @@ def parse_locations(locations_str):
         if not isinstance(locations, list):
             return None
         
+        # Check that list is not empty
+        if len(locations) == 0:
+            return None
+        
         # Validate each location
         for loc in locations:
             # Must be a tuple
